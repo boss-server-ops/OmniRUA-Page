@@ -1159,6 +1159,25 @@ table.ed-table tr.is-highlight td { background: rgba(200, 215, 143, 0.24); font-
 table.ed-table td.num, table.ed-table th.num { text-align: right; }
 .best-val { color: var(--reason-text); font-weight: 700; }
 
+/* Hero 6-in-1 Master Showcase Video */
+.hero-video-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1280 / 848;
+  background: var(--page);
+  border: 1px solid var(--card-stroke);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.hero-video-wrap video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  background: var(--page);
+}
+
 /* Real-Robot 1.0x Full-Duplex Video Showcase Grid */
 .demo-grid {
   display: grid;

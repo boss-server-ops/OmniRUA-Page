@@ -38,12 +38,12 @@
      ======================================================================== */
   function initHeroLive() {
     const fig = document.getElementById("fig-hero-live");
-    if (!fig) return;
+    const svg = document.getElementById("svg-hero-stream");
+    const imgEl = document.getElementById("hero-photo-img");
+    if (!fig || !svg || !imgEl) return;
     io.observe(fig);
 
     const frames = DATA.heroFilmstrip;
-    const svg = document.getElementById("svg-hero-stream");
-    const imgEl = document.getElementById("hero-photo-img");
     const frameTag = document.getElementById("hero-photo-frame");
     const gatePill = document.getElementById("hero-photo-gate");
     const hudRight = document.getElementById("hero-hud-right");
@@ -1026,7 +1026,7 @@
      8. Real-Robot Demo Video Mutual-Pause Guard
      ======================================================================== */
   function initDemoVideos() {
-    const vids = Array.from(document.querySelectorAll(".demo-video-wrap video"));
+    const vids = Array.from(document.querySelectorAll(".hero-video-wrap video, .demo-video-wrap video"));
     vids.forEach((v) => {
       v.addEventListener("play", () => {
         vids.forEach((other) => {

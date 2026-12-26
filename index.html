@@ -69,15 +69,15 @@
       </div>
 
       <div class="action-pills">
-        <a class="pill-btn primary" href="#demos">
+        <a class="pill-btn primary" href="#fig-hero-live">
           <span class="pill-dots" aria-hidden="true">
             <i style="background:var(--obs-token)"></i>
             <i style="background:var(--reason-token)"></i>
             <i style="background:var(--act-token)"></i>
           </span>
-          Watch 6 Real-Robot Demos
+          Watch 6-in-1 Showcase
         </a>
-        <a class="pill-btn" href="#fig-hero-live">Live Flow</a>
+        <a class="pill-btn" href="#demos">6 Full Demos</a>
         <a class="pill-btn" href="https://github.com/boss-server-ops/OmniRUA" target="_blank" rel="noopener noreferrer">
           <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
           Code
@@ -89,51 +89,28 @@
       </div>
     </section>
 
-    <!-- Hero Visual Card: Real Xiangqi Stream + Clean Single-Stream SVG -->
+    <!-- Hero Visual Card: 6-in-1 Uncut 1.0x Master Showcase Video -->
     <figure class="ap-fig is-wide" id="fig-hero-live">
       <div class="dot-card">
         <div class="card-head">
           <div>
             <h3>One continuous stream of vision, 16 kHz speech, and control</h3>
-            <p class="card-sub">Live 6-DoF Piper arm playing physical Xiangqi on one RTX 5090 &mdash; zero external ASR, zero scene tuning.</p>
+            <p class="card-sub">6-in-1 real-robot showcase at true 1.0&times; wall-clock speed on one RTX 5090 &mdash; zero external ASR, live audio on Drawer &amp; Chess.</p>
           </div>
-          <div class="card-hud" id="hero-hud-right">
-            <strong>32.0 Hz</strong> &middot; KV <strong>19.9 MB</strong>
+          <div class="card-hud">
+            <strong>1.0&times; Uncut</strong> &middot; <strong>102.2 s</strong> &middot; &#128266; Live Audio
           </div>
         </div>
 
-        <div class="hero-grid">
-          <div class="hero-svg-box">
-            <svg id="svg-hero-stream" viewBox="0 0 500 236" role="img" aria-label="Single-stream continuous-time execution diagram"></svg>
-          </div>
-
-          <div class="hero-photo-wrap">
-            <div class="photo-stage">
-              <img id="hero-photo-img" src="assets/filmstrip/h_00050.jpg" alt="Real physical Xiangqi robot arm overhead view" />
-              <div class="photo-frame-tag" id="hero-photo-frame">Frame 0050 &middot; 1.6 s</div>
-              <div class="photo-pill gate-Silent" id="hero-photo-gate">Silent</div>
-            </div>
-          </div>
+        <div class="hero-video-wrap">
+          <video id="hero-showcase-video" controls playsinline preload="metadata" poster="assets/videos/omnirua_master_6in1_poster.jpg">
+            <source src="assets/videos/omnirua_master_6in1_1x_showcase.mp4" type="video/mp4" />
+          </video>
         </div>
 
         <div class="hero-moment-line">
-          <span id="hero-stream-note">Calm approach over the board &mdash; exits at L20 and evicts routine KV.</span>
-          <span class="mono-tag" id="hero-mono-tag">Fast Exit L20 &middot; 31.2 ms</span>
-        </div>
-
-        <div class="legend-row">
-          <span class="leg-item"><i class="leg-swatch" style="background:var(--obs-fill)"></i> vision</span>
-          <span class="leg-item"><i class="leg-swatch" style="background:var(--aud-fill)"></i> 16 kHz audio</span>
-          <span class="leg-item"><i class="leg-swatch" style="background:var(--reason-fill)"></i> pinned / fast exit</span>
-          <span class="leg-item"><i class="leg-swatch" style="background:var(--act-fill)"></i> preempt / action</span>
-          <span class="leg-item"><i class="leg-swatch hatched"></i> KV evicted</span>
-        </div>
-
-        <div class="playback-bar">
-          <button class="play-btn" id="hero-play-btn" type="button" aria-label="Play or pause">&#10074;&#10074;</button>
-          <span class="time-readout" id="hero-time-readout">1.6 s</span>
-          <input class="scrubber" id="hero-scrubber" type="range" min="0" max="9" step="1" value="0" aria-label="Scrub live rollout" />
-          <button class="speed-btn" id="hero-speed-btn" type="button">1&times; speed</button>
+          <span>Six continuous-time scenarios in one reel: Dual-Drawer Memory, Live-Mic Chess, Dishwasher Loading, 5-Block Rule Switch, Coffee Scooping, and Barista Mid-Change.</span>
+          <span class="mono-tag">1&times; RTX 5090 &middot; Zero Whisper</span>
         </div>
       </div>
 
