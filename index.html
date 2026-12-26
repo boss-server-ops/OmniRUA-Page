@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OmniRUA — A Unified Model for Real-Time and Full-Duplex Robot-Use Agents</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page">
+
+    <!-- Minimal Top Bar -->
+    <header class="top-bar">
+      <div class="privacy-pill">
+        <span class="privacy-dot" aria-hidden="true"></span>
+        <span id="venue-badge-text">OmniRUA &middot; Real-Time &amp; Full-Duplex Robot-Use Agents</span>
+      </div>
+      <nav class="top-nav" aria-label="Section navigation">
+        <a href="#demos">Real-Robot Demos</a>
+        <a href="#fig-arch">Architecture</a>
+        <a href="#fig-backfill">Lazy Backfill</a>
+        <a href="#fig-memory">Memory &amp; Rollback</a>
+        <a href="#fig-audio">Audio &amp; Depth</a>
+        <a href="#bibtex">BibTeX</a>
+        <a href="https://github.com/boss-server-ops/OmniRUA" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
+      </nav>
+    </header>
+
+    <!-- Airy Ora-Style Masthead -->
+    <section class="masthead">
+      <h1 class="wordmark" data-model-name>OmniRUA</h1>
+      <div class="wordmark-squares" aria-hidden="true">
+        <span class="wm-sq obs"></span>
+        <span class="wm-sq aud"></span>
+        <span class="wm-sq reason"></span>
+        <span class="wm-sq act"></span>
+      </div>
+      <p class="tagline">A Unified Model for Real-Time and Full-Duplex Robot-Use Agents</p>
+
+      <div class="authors-block" aria-label="Authors">
+        <div class="authors-list">
+          <span>Yixiang Zhu<sup>1,2</sup></span>
+          <span>Chenxi Xu<sup>1</sup></span>
+          <span>Jiangtao Xu<sup>2</sup></span>
+          <span>Yonghan Jiang<sup>2</sup></span>
+          <span>Ruilong Wu<sup>1</sup></span>
+          <span>Yusong Hu<sup>2,&dagger;</sup></span>
+          <span>Xinyu Chen<sup>1</sup></span>
+        </div>
+        <div class="affil">
+          <span><sup>1</sup>The Hong Kong University of Science and Technology (Guangzhou)</span>
+          <span class="sep">&middot;</span>
+          <span><sup>2</sup>OneRobotics</span>
+          <span class="sep">&middot;</span>
+          <span><sup>&dagger;</sup>Project Lead</span>
+        </div>
+        <div class="hero-logos" aria-label="Affiliated Institutions">
+          <a href="https://www.hkust-gz.edu.cn/" target="_blank" rel="noopener noreferrer" title="The Hong Kong University of Science and Technology (Guangzhou)">
+            <img class="logo-hkust" src="assets/logos/hkust_gz.png" alt="The Hong Kong University of Science and Technology (Guangzhou)" />
+          </a>
+          <span class="logo-sep" aria-hidden="true"></span>
+          <a href="https://www.onerobot.com/" target="_blank" rel="noopener noreferrer" title="OneRobotics">
+            <img class="logo-onerobotics" src="assets/logos/onerobotics.svg" alt="OneRobotics" />
+          </a>
+        </div>
+      </div>
+
+      <div class="action-pills">
+        <a class="pill-btn primary" href="#demos">
+          <span class="pill-dots" aria-hidden="true">
+            <i style="background:var(--obs-token)"></i>
+            <i style="background:var(--reason-token)"></i>
+            <i style="background:var(--act-token)"></i>
+          </span>
+          Watch 6 Real-Robot Demos
+        </a>
+        <a class="pill-btn" href="#fig-hero-live">Live Flow</a>
+        <a class="pill-btn" href="https://github.com/boss-server-ops/OmniRUA" target="_blank" rel="noopener noreferrer">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+          Code
+        </a>
+        <a class="pill-btn" href="https://huggingface.co/heart666888/OmniRUA-9B" target="_blank" rel="noopener noreferrer">&#129303; OmniRUA-9B</a>
+        <a class="pill-btn" href="https://huggingface.co/heart666888/OmniRUA-27B" target="_blank" rel="noopener noreferrer">&#129303; OmniRUA-27B</a>
+        <a class="pill-btn" href="#fig-arch">Architecture</a>
+        <a class="pill-btn" href="#bibtex">BibTeX</a>
+      </div>
+    </section>
+
+    <!-- Hero Visual Card: Real Xiangqi Stream + Clean Single-Stream SVG -->
+    <figure class="ap-fig is-wide" id="fig-hero-live">
+      <div class="dot-card">
+        <div class="card-head">
+          <div>
+            <h3>One continuous stream of vision, 16 kHz speech, and control</h3>
+            <p class="card-sub">Live 6-DoF Piper arm playing physical Xiangqi on one RTX 5090 &mdash; zero external ASR, zero scene tuning.</p>
+          </div>
+          <div class="card-hud" id="hero-hud-right">
+            <strong>32.0 Hz</strong> &middot; KV <strong>19.9 MB</strong>
+          </div>
+        </div>
+
+        <div class="hero-grid">
+          <div class="hero-svg-box">
+            <svg id="svg-hero-stream" viewBox="0 0 500 236" role="img" aria-label="Single-stream continuous-time execution diagram"></svg>
+          </div>
+
+          <div class="hero-photo-wrap">
+            <div class="photo-stage">
+              <img id="hero-photo-img" src="assets/filmstrip/h_00050.jpg" alt="Real physical Xiangqi robot arm overhead view" />
+              <div class="photo-frame-tag" id="hero-photo-frame">Frame 0050 &middot; 1.6 s</div>
+              <div class="photo-pill gate-Silent" id="hero-photo-gate">Silent</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-moment-line">
+          <span id="hero-stream-note">Calm approach over the board &mdash; exits at L20 and evicts routine KV.</span>
+          <span class="mono-tag" id="hero-mono-tag">Fast Exit L20 &middot; 31.2 ms</span>
+        </div>
+
+        <div class="legend-row">
+          <span class="leg-item"><i class="leg-swatch" style="background:var(--obs-fill)"></i> vision</span>
+          <span class="leg-item"><i class="leg-swatch" style="background:var(--aud-fill)"></i> 16 kHz audio</span>
+          <span class="leg-item"><i class="leg-swatch" style="background:var(--reason-fill)"></i> pinned / fast exit</span>
+          <span class="leg-item"><i class="leg-swatch" style="background:var(--act-fill)"></i> preempt / action</span>
+          <span class="leg-item"><i class="leg-swatch hatched"></i> KV evicted</span>
+        </div>
+
+        <div class="playback-bar">
+          <button class="play-btn" id="hero-play-btn" type="button" aria-label="Play or pause">&#10074;&#10074;</button>
+          <span class="time-readout" id="hero-time-readout">1.6 s</span>
+          <input class="scrubber" id="hero-scrubber" type="range" min="0" max="9" step="1" value="0" aria-label="Scrub live rollout" />
+          <button class="speed-btn" id="hero-speed-btn" type="button">1&times; speed</button>
+        </div>
+      </div>
+
+      <!-- Quiet Ora-Style 4-Number Headline Strip -->
+      <div class="ora-strip" aria-label="Headline verified results">
+        <div class="ora-metric accent">
+          <div class="mk">Fast Exit monitoring</div>
+          <div class="mv">21&ndash;36 Hz</div>
+          <div class="md">30&ndash;38 Hz live 9B &middot; 21&ndash;31 Hz H20F</div>
+        </div>
+        <div class="ora-metric">
+          <div class="mk">Native speech wakeup</div>
+          <div class="mv">9&ndash;10 ms</div>
+          <div class="md">4.4&times; faster than Whisper-turbo</div>
+        </div>
+        <div class="ora-metric good">
+          <div class="mk">8K escalation speedup</div>
+          <div class="mv">3.8&ndash;5.8&times;</div>
+          <div class="md">Zero KV holes &middot; 100% recall</div>
+        </div>
+        <div class="ora-metric good">
+          <div class="mk">O(1) KV compression</div>
+          <div class="mv">60&ndash;268&times;</div>
+          <div class="md">60.2&times; at 600f &middot; 268&times; live (1,328f)</div>
+        </div>
+      </div>
+    </figure>
+
+    <!-- ======================================================================
+         REAL-ROBOT SHOWCASE: 6 Uncut 1.0x Full-Duplex Rollouts on 1x RTX 5090
+         ====================================================================== -->
+    <section class="prose" id="demos">
+      <h2>Real-robot full-duplex demonstrations (1.0&times; uncut)</h2>
+      <div class="prose-block">
+        <p>
+          <strong class="lead">Six real-world manipulation scenarios running live on a single RTX 5090.</strong> Every rollout below plays at true <strong>1.0&times; wall-clock speed</strong> with zero external ASR and zero frame-freeze cuts, spanning mid-air voice preemption, live rule switches, dishwasher loading, wireless-mic Xiangqi, and cross-turn drawer memory. Unmute <strong>Demos 5 &amp; 6</strong> to hear authentic live speech interaction.
+        </p>
+      </div>
+    </section>
+
+    <figure class="ap-fig is-wide" id="fig-demos">
+      <div class="dot-card">
+        <div class="card-head">
+          <div>
+            <h3>Single-Model Full-Duplex Rollout Gallery</h3>
+            <p class="card-sub">All 6 physical-robot videos at 1.0&times; real-time speed &middot; Native 16 kHz audio &amp; 21&ndash;36 Hz Fast Exit on 1&times; RTX 5090.</p>
+          </div>
+          <div class="card-hud"><strong>6 / 6</strong> &middot; 1.0&times; Uncut</div>
+        </div>
+
+        <div class="demo-grid">
+          <!-- Demo 1 -->
+          <article class="demo-card">
+            <div class="demo-video-wrap">
+              <video controls playsinline preload="metadata" poster="assets/videos/demo1_poster.jpg?v=styleb">
+                <source src="assets/videos/demo1_barista_1x.mp4?v=styleb" type="video/mp4" />
+              </video>
+            </div>
+            <div class="demo-meta">
+              <div class="demo-badges">
+                <span class="demo-id">Demo 1</span>
+                <span class="demo-tag">1.0&times; &middot; 81.4 s</span>
+              </div>
+              <h4>Barista Mid-Change &amp; Full-Session Memory</h4>
+              <p>Handles mid-task drink order redirection and full-session visual memory recall inside one unified single-GPU backbone.</p>
+            </div>
+          </article>
+
+          <!-- Demo 2 -->
+          <article class="demo-card">
+            <div class="demo-video-wrap">
+              <video controls playsinline preload="metadata" poster="assets/videos/demo2_poster.jpg?v=styleb">
+                <source src="assets/videos/demo2_scoop_1x.mp4?v=styleb" type="video/mp4" />
+              </video>
+            </div>
+            <div class="demo-meta">
+              <div class="demo-badges">
+                <span class="demo-id">Demo 2</span>
+                <span class="demo-tag">1.0&times; &middot; 27.5 s</span>
+              </div>
+              <h4>Triple Full-Duplex Coffee Scooping</h4>
+              <p>Three consecutive mid-air interruptions and reversals during bean scooping with 57&ndash;73 ms stops, zero spills, and 0/376 false stops.</p>
+            </div>
+          </article>
+
+          <!-- Demo 3 -->
+          <article class="demo-card">
+            <div class="demo-video-wrap">
+              <video controls playsinline preload="metadata" poster="assets/videos/demo3_poster.jpg?v=styleb">
+                <source src="assets/videos/demo3_sort_1x.mp4?v=styleb" type="video/mp4" />
+              </video>
+            </div>
+            <div class="demo-meta">
+              <div class="demo-badges">
+                <span class="demo-id">Demo 3</span>
+                <span class="demo-tag">1.0&times; &middot; 35.5 s</span>
+              </div>
+              <h4>5-Block Live Rule-Switch Sorting</h4>
+              <p>Mid-execution sorting rule change across five blocks with 72 ms voice preemption, 0.44 s replanning, and 0/195 false positives.</p>
+            </div>
+          </article>
+
+          <!-- Demo 4 -->
+          <article class="demo-card">
+            <div class="demo-video-wrap">
+              <video controls playsinline preload="metadata" poster="assets/videos/demo4_poster.jpg?v=styleb">
+                <source src="assets/videos/demo4_dishwasher_1x.mp4?v=styleb" type="video/mp4" />
+              </video>
+            </div>
+            <div class="demo-meta">
+              <div class="demo-badges">
+                <span class="demo-id">Demo 4</span>
+                <span class="demo-tag">1.0&times; &middot; 84.5 s</span>
+              </div>
+              <h4>6-Stage Dishwasher Full-Duplex Loading</h4>
+              <p>End-to-end rack pull, mid-air voice override, bowl and plate placement, and rack push-in with smooth 100 Hz S-curve trajectories.</p>
+            </div>
+          </article>
+
+          <!-- Demo 5 -->
+          <article class="demo-card">
+            <div class="demo-video-wrap">
+              <video controls playsinline preload="metadata" poster="assets/videos/demo5_poster.jpg?v=styleb">
+                <source src="assets/videos/demo5_chess_1x.mp4?v=styleb" type="video/mp4" />
+              </video>
+            </div>
+            <div class="demo-meta">
+              <div class="demo-badges">
+                <span class="demo-id">Demo 5</span>
+                <span class="demo-tag">1.0&times; &middot; 43.4 s</span>
+                <span class="demo-audio-pill">&#128266; Live Audio</span>
+              </div>
+              <h4>Live-Mic Chinese Chess Full-Duplex</h4>
+              <p>Authentic wireless-mic speech with zero Whisper ASR, 72.9 ms emergency stop, and zero-name cross-turn episodic piece recall.</p>
+            </div>
+          </article>
+
+          <!-- Demo 6 -->
+          <article class="demo-card">
+            <div class="demo-video-wrap">
+              <video controls playsinline preload="metadata" poster="assets/videos/demo6_poster.jpg?v=styleb">
+                <source src="assets/videos/demo6_drawer_1x.mp4?v=styleb" type="video/mp4" />
+              </video>
+            </div>
+            <div class="demo-meta">
+              <div class="demo-badges">
+                <span class="demo-id">Demo 6</span>
+                <span class="demo-tag">1.0&times; &middot; 100.2 s</span>
+                <span class="demo-audio-pill">&#128266; Live Audio</span>
+              </div>
+              <h4>Dual-Drawer Memory &amp; Mid-Air Swap</h4>
+              <p>Four-item dual-drawer stowing followed by blind cross-turn visual memory retrieval and live voice-triggered mid-air target swap.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+      <figcaption class="fig-caption">
+        <strong>Uncut 1.0&times; physical execution across six manipulation domains.</strong> Demos 1&ndash;4 show silent story cuts with event telemetry; Demos 5 and 6 preserve authentic live microphone speech directly feeding OmniRUA&rsquo;s native 16 kHz audio stream.
+      </figcaption>
+    </figure>
+
+    <!-- ======================================================================
+         BEAT 1: From Turn-Based Cycles to Three State Invariants (Fig 1 & Fig 2)
+         ====================================================================== -->
+    <section class="prose">
+      <h2>One backbone in continuous time</h2>
+      <div class="prose-block">
+        <p>
+          <strong class="lead">Physical reality never pauses between turns.</strong> Standard multimodal models wait for a prompt, run all <em>L</em> layers synchronously, and stay blind and deaf in between. Cascading external ASR and monitors splits internal state and breaks under motor noise.<span class="sn-ref">1</span> <span data-model-name>OmniRUA</span> lifts a single hybrid Gated DeltaNet + Full-Attention backbone directly into continuous physical time via three verifiable state invariants: <em>Manifold Invariance</em>, <em>Depth-Cache Exactness</em>, and <em>Bounded Interruptible Consistency</em>.
+        </p>
+        <aside class="sidenote">
+          <span class="sn-num">1</span> Under 10 dB noise, cascading <code>Whisper-large-v3-turbo</code> into the same 27B backbone drops English redirection F1 by &minus;16.9 pp at 38.2 ms/chunk.
+        </aside>
+      </div>
+    </section>
+
+    <figure class="ap-fig is-wide" id="fig-arch">
+      <div class="dot-card">
+        <div class="toolbar" style="margin-bottom:14px;">
+          <div class="seg-group" id="studio-fig-tabs" role="tablist">
+            <button class="seg-btn active" data-fig="fig1" type="button">Paradigm Shift (Fig. 1)</button>
+            <button class="seg-btn" data-fig="fig2" type="button">Three-Invariant Architecture (Fig. 2)</button>
+          </div>
+          <span class="card-hud">3&times; HiDPI &middot; Click image to zoom</span>
+        </div>
+
+        <div class="studio-plate" id="studio-plate-btn" data-lightbox-src="assets/figures/fig1_motivated_timeline.png" data-lightbox-alt="Figure 1: Turn-Based vs Continuous-Time Single Backbone" role="button" tabindex="0">
+          <img id="studio-fig-img" src="assets/figures/fig1_motivated_timeline.png" alt="Turn-Based and Cascaded Stack vs OmniRUA Continuous-Time Single Backbone" />
+        </div>
+      </div>
+      <figcaption class="fig-caption" id="studio-fig-caption">
+        <strong>Turn-based stacks vs. continuous-time execution.</strong> External cascades suffer 500 ms blind gaps, cold-prefill stalls, and linear <em>O</em>(<em>T</em>) KV growth. <span data-model-name>OmniRUA</span> runs 20&ndash;36 Hz Fast Exit, Lazy KV Backfill, 11 ms native audio gating, Barge-In Rollback, and flat <em>O</em>(1) Tiered-KV memory inside one GPU backbone.
+      </figcaption>
+    </figure>
+
+    <!-- ======================================================================
+         BEAT 2: Lazy KV Backfill (Centerpiece Dual-CUDA-Stream Animation)
+         ====================================================================== -->
+    <section class="prose">
+      <h2>Fast Exit without upper-layer KV holes</h2>
+      <div class="prose-block">
+        <p>
+          <strong class="lead">Exiting early is fast, but leaves upper layers blind.</strong> Halting calm frames at layer <code>L20/32</code> (9B) or <code>L32/64</code> (27B) enables 20&ndash;36 Hz vigilance, yet skips Key/Value states in layers <code>(L_exit+1)..L</code>. On escalation, upper attention hits empty <em>KV holes</em> and multi-turn recall drops to <strong>0.0%</strong>.<span class="sn-ref">2</span> Lazy KV Backfill fills those upper slots asynchronously during the ~20 ms inter-frame slack on a second CUDA stream.
+        </p>
+        <aside class="sidenote">
+          <span class="sn-num">2</span> Recomputing all 8,192 tokens synchronously from Layer 1 restores 100% recall, but stalls foreground control for 556.2 ms on 27B.
+        </aside>
+      </div>
+    </section>
+
+    <figure class="ap-fig is-wide" id="fig-backfill">
+      <div class="dot-card">
+        <div class="card-head">
+          <div>
+            <h3>Dual-CUDA-Stream Lazy KV Backfill</h3>
+            <p class="card-sub">Switch modes to compare KV-hole failure, synchronous recompute stalls, and idle-slack backfill.</p>
+          </div>
+          <div class="seg-group" id="bf-model-group">
+            <button class="seg-btn" data-model="9B" type="button">9B (L20/32)</button>
+            <button class="seg-btn active" data-model="27B" type="button">27B (L32/64)</button>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="seg-group" id="bf-mode-group" role="tablist">
+            <button class="seg-btn" data-mode="wo" type="button">w/o Backfill (KV Holes)</button>
+            <button class="seg-btn" data-mode="recomp" type="button">Full Recompute</button>
+            <button class="seg-btn active mode-good" data-mode="ours" type="button">Ours: Lazy KV Backfill</button>
+          </div>
+          <div class="seg-group" id="bf-ctx-group">
+            <button class="seg-btn" data-ctx="1024" type="button">1K</button>
+            <button class="seg-btn" data-ctx="4096" type="button">4K</button>
+            <button class="seg-btn active" data-ctx="8192" type="button">8K ctx</button>
+          </div>
+        </div>
+
+        <div class="stage-box">
+          <svg id="svg-backfill" viewBox="0 0 920 310" role="img" aria-label="Dual-CUDA-stream Layer by Time timeline"></svg>
+        </div>
+
+        <div class="ora-strip cols-3" style="margin-top:14px;padding-top:12px;">
+          <div class="ora-metric good" id="bf-stat-acc">
+            <div class="mk">Multi-turn recall</div>
+            <div class="mv">100.0%</div>
+            <div class="md">Exact causal parity</div>
+          </div>
+          <div class="ora-metric" id="bf-stat-fg">
+            <div class="mk">Foreground escalation</div>
+            <div class="mv">96.8 ms</div>
+            <div class="md">Flat O(&Delta;T&middot;L) at 8K ctx</div>
+          </div>
+          <div class="ora-metric good" id="bf-stat-speedup">
+            <div class="mk">Speedup vs recompute</div>
+            <div class="mv">5.75&times;</div>
+            <div class="md">556.2 &rarr; 96.8 ms on 27B</div>
+          </div>
+        </div>
+
+        <div class="playback-bar">
+          <button class="play-btn" id="bf-play-btn" type="button" aria-label="Play or pause">&#10074;&#10074;</button>
+          <span class="time-readout" id="bf-time-readout">0 ms</span>
+          <input class="scrubber" id="bf-scrubber" type="range" min="0" max="1000" step="1" value="0" aria-label="Scrub backfill timeline" />
+          <button class="speed-btn" id="bf-speed-btn" type="button">1&times; speed</button>
+        </div>
+      </div>
+      <figcaption class="fig-caption">
+        <strong>Zero-KV-Hole exactness via idle-slack overlap.</strong> A <code>cuda.Event</code> barrier guarantees upper layers finish before Deep Pass reads, cutting 8,192-token escalation latency <strong>3.81&times;</strong> (9B) and <strong>5.75&times;</strong> (27B) with 100.0% recall.
+      </figcaption>
+    </figure>
+
+    <!-- ======================================================================
+         BEAT 3: O(1) Tiered-KV Memory & Barge-In Rollback (Clean 2-Tab Card)
+         ====================================================================== -->
+    <section class="prose">
+      <h2>Bounded memory and clean interruption</h2>
+      <div class="prose-block">
+        <p>
+          <strong class="lead">Long episodes cannot keep every frame, and interruptions cannot keep unspoken words.</strong> Because 75% of layers are constant-state Gated DeltaNet blocks, partitioning only the Full-Attention KV cache into pinned episodic rules (<code>M_ep</code>) plus an 8-frame rolling window keeps memory strictly <em>O</em>(1).<span class="sn-ref">3</span> When a human interrupts mid-sentence, Barge-In Rollback truncates unspoken tokens back to <code>t_spoken</code> and appends <code>&lt;interrupted/&gt;</code>.
+        </p>
+        <aside class="sidenote">
+          <span class="sn-num">3</span> Without pinned <code>M_ep</code>, an 8-frame sliding window forgets Frame-0 rules (0.0% recall at 300 frames). Without rollback, unspoken KV tokens trigger 87.5%&ndash;100% hallucination.
+        </aside>
+      </div>
+    </section>
+
+    <figure class="ap-fig is-wide" id="fig-memory">
+      <div class="dot-card">
+        <div class="toolbar">
+          <div class="seg-group" id="mem-main-tabs" role="tablist">
+            <button class="seg-btn active" data-panel="kv" type="button">O(1) Tiered-KV Memory</button>
+            <button class="seg-btn" data-panel="bargein" type="button">Interactive Barge-In Rollback</button>
+          </div>
+          <div class="card-hud" id="mem-hud-right">frame <strong>600</strong> &middot; <strong>46.7&times;</strong> smaller</div>
+        </div>
+
+        <!-- Panel 1: O(1) Tiered-KV Memory -->
+        <div id="panel-kv">
+          <div class="stage-box">
+            <div class="toolbar" style="margin-bottom:8px;">
+              <span style="font-family:var(--serif);font-weight:600;font-size:1rem;">Full-Attention KV Partitioning</span>
+              <div class="seg-group" id="mem-preset-group">
+                <button class="seg-btn active" data-preset="stress600" type="button">27B 600f Stress (21.8&times;)</button>
+                <button class="seg-btn" data-preset="live1328" type="button">9B Live RTX 5090 (268&times;)</button>
+              </div>
+            </div>
+            <svg id="svg-tiered-kv" viewBox="0 0 900 108" role="img" aria-label="Tiered-KV token strip"></svg>
+
+            <div class="mem-bars">
+              <div>
+                <div class="bar-row-head">
+                  <span>Unbounded Full KV (linear <em>O</em>(<em>T</em>))</span>
+                  <strong id="mem-unbounded-val">4,872.3 MB</strong>
+                </div>
+                <div class="bar-track"><div class="bar-fill" id="mem-unbounded-bar" style="width:100%;background:var(--act-token);"></div></div>
+              </div>
+              <div>
+                <div class="bar-row-head">
+                  <span>Tiered-KV <em>O</em>(1) (Pinned <code>M_ep</code> + <em>W</em>=8)</span>
+                  <strong id="mem-tiered-val" style="color:var(--reason-ink);">104.25 MB (46.7&times;)</strong>
+                </div>
+                <div class="bar-track"><div class="bar-fill" id="mem-tiered-bar" style="width:3%;background:var(--reason-ink);"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="playback-bar">
+            <button class="play-btn" id="mem-play-btn" type="button" aria-label="Play or pause">&#10074;&#10074;</button>
+            <span class="time-readout" id="mem-frame-readout">600 f</span>
+            <input class="scrubber" id="mem-scrubber" type="range" min="10" max="600" step="1" value="600" aria-label="Scrub frame count" />
+            <span class="card-hud" id="mem-ratio-badge">46.7&times; compression</span>
+          </div>
+        </div>
+
+        <!-- Panel 2: Interactive Barge-In Rollback -->
+        <div id="panel-bargein" hidden>
+          <div class="stage-box">
+            <div class="toolbar" style="margin-bottom:6px;">
+              <span id="bi-cursor-hud" style="font-family:var(--mono);font-size:12px;font-weight:600;">Streaming reply&hellip;</span>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="interrupt-btn" id="bi-interrupt-btn" type="button">&#9889; Interrupt Now (11 ms)</button>
+                <button class="speed-btn" id="bi-reset-btn" type="button">Replay</button>
+              </div>
+            </div>
+            <div class="utterance-tokens" id="bi-live-tokens"></div>
+
+            <div class="bargein-compare">
+              <div class="kv-branch bad">
+                <div class="kv-branch-head">
+                  <span>Without Rollback</span>
+                  <span class="pill-tag bad">87.5%&ndash;100% Halluc.</span>
+                </div>
+                <div class="utterance-tokens" id="bi-kv-bad"></div>
+                <div class="probe-reply" id="bi-probe-bad"></div>
+              </div>
+              <div class="kv-branch good">
+                <div class="kv-branch-head">
+                  <span>With Barge-In Rollback</span>
+                  <span class="pill-tag good">0.0% Halluc.</span>
+                </div>
+                <div class="utterance-tokens" id="bi-kv-good"></div>
+                <div class="probe-reply" id="bi-probe-good"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="fig-caption">
+        <strong>Flat memory &amp; truthful barge-in.</strong> Tiered-KV keeps 100.0% 300-frame rule recall at 2&ndash;3&times; faster latency and compresses live RTX 5090 KV VRAM up to 268&times;. Barge-In Rollback drops post-interruption hallucination from 87.5% (9B) and 100.0% (27B) to 0.0%.
+      </figcaption>
+    </figure>
+
+    <!-- ======================================================================
+         BEAT 4: Native 16 kHz Audio & The 50.9x RMS Mechanism
+         ====================================================================== -->
+    <section class="prose" id="fig-audio">
+      <h2>Why raw audio breaks Layer 0 &mdash; and how to fix it</h2>
+      <div class="prose-block">
+        <p>
+          <strong class="lead">A 50.9&times; scale gap hides at Layer 0.</strong> Frozen ViT tokens enter Layer 0 at 50.9&times; higher RMS than text embeddings (<code>0.698</code> vs <code>0.014</code>). Feeding continuous audio at text scale triggers a <strong>17.7&times;</strong> Layer-0 RMSNorm gradient explosion (<code>775.9</code> vs <code>43.8</code>). Anchoring speech to the frozen vocabulary via <code>CTCAudioBridge</code> cuts gradients 16.8&times; and beats <code>Whisper-large-v3-turbo</code> under 10 dB noise by up to <strong>+15.6 pp</strong> with bit-exact <code>0.000000</code> visual drift.
+        </p>
+      </div>
+    </section>
+
+    <figure class="ap-fig is-wide">
+      <div class="dot-card">
+        <div class="card-head">
+          <div>
+            <h3>64-Layer RMS Alignment &amp; 16 kHz Bilingual Audio</h3>
+            <p class="card-sub">Hover across Layers 0&ndash;64 of Qwen3.5-27B to inspect activation stability.</p>
+          </div>
+          <div class="card-hud" id="rms-hud-right">L64: Text <strong>7.55</strong> vs CTCBridge <strong>7.57</strong></div>
+        </div>
+
+        <div class="split-2">
+          <div class="stage-box">
+            <svg id="svg-rms-curves" viewBox="0 0 500 245" role="img" aria-label="64-layer RMS curves"></svg>
+            <div class="legend-row" style="margin-top:8px;">
+              <span class="leg-item"><i class="leg-swatch" style="background:#1d1b18"></i> Text</span>
+              <span class="leg-item"><i class="leg-swatch" style="background:var(--obs-ink)"></i> ViT (50.9&times;)</span>
+              <span class="leg-item"><i class="leg-swatch" style="background:var(--act-ink)"></i> Naive Audio</span>
+              <span class="leg-item"><i class="leg-swatch" style="background:var(--reason-ink)"></i> CTCAudioBridge</span>
+            </div>
+          </div>
+
+          <div class="stage-box clean-bars" style="justify-content:space-between;">
+            <div>
+              <div class="clean-bar-title">
+                <span>Layer-0 Gradient Norm</span>
+                <span class="pill-tag good">16.8&times; lower</span>
+              </div>
+              <div id="rms-grad-bars" style="display:flex;flex-direction:column;gap:10px;"></div>
+            </div>
+
+            <div style="border-top:1px dashed var(--card-stroke);padding-top:12px;">
+              <div class="clean-bar-title">
+                <span>0.5 s Audio Gate Latency</span>
+                <span class="pill-tag good">3.5&times; faster</span>
+              </div>
+              <div id="audio-lat-strip" style="display:flex;flex-direction:column;gap:9px;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Collapsible Full Bilingual & 5-Way Bridge Tables -->
+        <details class="data-drawer">
+          <summary>Inspect full bilingual audio &amp; 5-way bridge benchmark tables</summary>
+          <div class="toolbar" style="margin-top:12px;margin-bottom:6px;">
+            <div class="seg-group" id="audio-table-tabs">
+              <button class="seg-btn active" data-tab="main" type="button">Bilingual Suite (&tau;=0.50)</button>
+              <button class="seg-btn" data-tab="bridge5" type="button">5-Way Bridge Ablation (27B)</button>
+            </div>
+          </div>
+          <div class="table-scroll" id="audio-table-container"></div>
+        </details>
+      </div>
+    </figure>
+
+    <!-- ======================================================================
+         BEAT 5: Asymmetric Dynamic Depth & Single-GPU Deployment
+         ====================================================================== -->
+    <section class="prose" id="fig-depth">
+      <h2>Dynamic depth is sharply asymmetric</h2>
+      <div class="prose-block">
+        <p>
+          <strong class="lead">Exit early downward, and keep Deep Pass single-pass.</strong> Across 3-seed sweeps, exiting downward at <code>L32/64</code> or <code>L40/64</code> on 27B beats full 64-layer depth by <strong>+3.9 to +5.7 F1 points</strong> at 1.7&ndash;2.1&times; speed. Flexing depth upward via Shared-KV weight-tied looping peaks modestly at <em>K</em>=2 (+2.1 pp) before reversing at <em>K</em>=3.
+        </p>
+      </div>
+    </section>
+
+    <figure class="ap-fig is-wide">
+      <div class="dot-card">
+        <div class="split-even">
+          <!-- Downward Early Exit Pareto -->
+          <div class="stage-box">
+            <div class="toolbar" style="margin-bottom:8px;">
+              <span style="font-family:var(--serif);font-weight:600;font-size:1.05rem;">Downward Early Exit (3-Seed)</span>
+              <div class="seg-group" id="depth-tau-group">
+                <button class="seg-btn" data-tau="tau030" type="button">&tau;=0.3</button>
+                <button class="seg-btn active" data-tau="tau050" type="button">&tau;=0.5</button>
+                <button class="seg-btn" data-tau="tau070" type="button">&tau;=0.7</button>
+              </div>
+            </div>
+            <svg id="svg-depth-pareto" viewBox="0 0 490 264" role="img" aria-label="3-seed early exit Pareto curve"></svg>
+            <div class="depth-readout" id="depth-inspector"></div>
+          </div>
+
+          <!-- Upward Latent Looping -->
+          <div class="stage-box" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+            <div>
+              <div style="font-family:var(--serif);font-weight:600;font-size:1.05rem;margin-bottom:10px;">Upward Latent Looping (27B, <em>N</em>=96)</div>
+              <div class="seg-group" id="loop-regime-tabs" style="margin-bottom:14px;"></div>
+              <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;">
+                <strong id="loop-detail-title" style="font-family:var(--serif);font-size:0.98rem;"></strong>
+                <span id="loop-detail-delta" style="font-family:var(--mono);font-size:12px;font-weight:700;"></span>
+              </div>
+              <div id="loop-pass-bars" style="display:flex;flex-direction:column;gap:10px;"></div>
+            </div>
+            <p id="loop-detail-verdict" style="margin:0;font-family:var(--serif);font-size:0.9rem;line-height:1.5;color:var(--muted);border-top:1px dashed var(--card-stroke);padding-top:10px;"></p>
+          </div>
+        </div>
+
+        <!-- Single-GPU Summary Strip -->
+        <div class="ora-strip" style="margin-top:18px;padding-top:14px;">
+          <div class="ora-metric good">
+            <div class="mk">27B W4-NF4 (g64)</div>
+            <div class="mv">100.0% AST</div>
+            <div class="md">17.28 GB VRAM &middot; 21.6 Hz</div>
+          </div>
+          <div class="ora-metric accent">
+            <div class="mk">Live 1&times; RTX 5090</div>
+            <div class="mv">30.3&ndash;32.0 Hz</div>
+            <div class="md">6-DoF Piper &middot; 11 ms retarget</div>
+          </div>
+          <div class="ora-metric good">
+            <div class="mk">LIBERO-Live (unseen)</div>
+            <div class="mv">0 / 1,922</div>
+            <div class="md">False stops (+25 pp vs 2-GPU 9B)</div>
+          </div>
+          <div class="ora-metric">
+            <div class="mk">RoboDojo-42 zero-shot</div>
+            <div class="mv">0.000000</div>
+            <div class="md">Visual drift &middot; 100% barge-in</div>
+          </div>
+        </div>
+
+        <!-- Collapsible Full Precision Scaling Table -->
+        <details class="data-drawer">
+          <summary>Inspect full BF16 vs. 4-bit NF4 precision scaling table (<em>N</em>=96 unseen tasks)</summary>
+          <div class="toolbar" style="margin-top:12px;margin-bottom:6px;">
+            <div class="seg-group" id="rp-toggle-group">
+              <button class="seg-btn" data-rp="rp100" type="button">Greedy (rp = 1.00)</button>
+              <button class="seg-btn active mode-good" data-rp="rp105" type="button">Mild Penalty (rp = 1.05)</button>
+            </div>
+          </div>
+          <div class="table-scroll" id="pareto-table-container"></div>
+        </details>
+      </div>
+    </figure>
+
+    <!-- BibTeX -->
+    <section class="prose" id="bibtex" style="margin-top:64px;">
+      <h2>Citation</h2>
+      <div class="bibtex-wrap">
+        <button class="copy-btn" id="copy-bibtex-btn" type="button">Copy</button>
+        <pre id="bibtex-code">@misc{zhu2026omnirua,
+  title  = {OmniRUA: A Unified Model for Real-Time and Full-Duplex Robot-Use Agents},
+  author = {Zhu, Yixiang and Xu, Chenxi and Xu, Jiangtao and Jiang, Yonghan and Wu, Ruilong and Hu, Yusong and Chen, Xinyu},
+  year   = {2026},
+  url    = {https://github.com/boss-server-ops/OmniRUA}
+}</pre>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="footer-logos" aria-label="Affiliated Institutions">
+        <a href="https://www.hkust-gz.edu.cn/" target="_blank" rel="noopener noreferrer" title="HKUST(GZ)">
+          <img class="logo-hkust" src="assets/logos/hkust_gz.png" alt="HKUST(GZ)" />
+        </a>
+        <span class="logo-sep" aria-hidden="true"></span>
+        <a href="https://www.onerobot.com/" target="_blank" rel="noopener noreferrer" title="OneRobotics">
+          <img class="logo-onerobotics" src="assets/logos/onerobotics.svg" alt="OneRobotics" />
+        </a>
+      </div>
+      <span><strong data-model-name>OmniRUA</strong> &middot; HKUST(GZ) &amp; OneRobotics &middot; <a href="https://github.com/boss-server-ops/OmniRUA" target="_blank" rel="noopener noreferrer">GitHub</a> &middot; <a href="https://huggingface.co/heart666888/OmniRUA-9B" target="_blank" rel="noopener noreferrer">HF 9B</a> &middot; <a href="https://huggingface.co/heart666888/OmniRUA-27B" target="_blank" rel="noopener noreferrer">HF 27B</a></span>
+    </footer>
+
+  </div>
+
+  <!-- HiDPI Studio Figure Lightbox -->
+  <div class="lightbox-backdrop" id="studio-lightbox" hidden role="dialog" aria-modal="true" aria-label="Enlarged figure preview">
+    <button class="lightbox-close" id="lightbox-close-btn" type="button" aria-label="Close">&times;</button>
+    <img id="lightbox-img" src="" alt="" />
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
