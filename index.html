@@ -119,13 +119,13 @@
       <div class="ora-strip" aria-label="Headline verified results">
         <div class="ora-metric accent">
           <div class="mk">Fast Exit monitoring</div>
-          <div class="mv">21&ndash;36 Hz</div>
-          <div class="md">30&ndash;38 Hz live 9B &middot; 21&ndash;31 Hz H20F</div>
+          <div class="mv">21&ndash;39 Hz</div>
+          <div class="md">30&ndash;38 Hz live 9B &middot; 21&ndash;39 Hz H20F</div>
         </div>
         <div class="ora-metric">
           <div class="mk">Native speech wakeup</div>
-          <div class="mv">9&ndash;10 ms</div>
-          <div class="md">4.4&times; faster than Whisper-turbo</div>
+          <div class="mv">8&ndash;10 ms</div>
+          <div class="md">4.3&ndash;8.2&times; faster than ASR cascades</div>
         </div>
         <div class="ora-metric good">
           <div class="mk">8K escalation speedup</div>
@@ -332,7 +332,7 @@
           <strong class="lead">Physical reality never pauses between turns.</strong> Standard multimodal models wait for a prompt, run all <em>L</em> layers synchronously, and stay blind and deaf in between. Cascading external ASR and monitors splits internal state and breaks under motor noise.<span class="sn-ref">1</span> <span data-model-name>OmniRUA</span> lifts a single hybrid Gated DeltaNet + Full-Attention backbone directly into continuous physical time via three verifiable state invariants: <em>Manifold Invariance</em>, <em>Depth-Cache Exactness</em>, and <em>Bounded Interruptible Consistency</em>.
         </p>
         <aside class="sidenote">
-          <span class="sn-num">1</span> Under 10 dB noise, cascading <code>Whisper-large-v3-turbo</code> into the same 27B backbone drops English redirection F1 by &minus;16.9 pp at 38.2 ms/chunk.
+          <span class="sn-num">1</span> Under 10 dB noise, cascading <code>Whisper-large-v3-turbo</code> or <code>Qwen3-ASR-1.7B</code> into 27B trails OmniRUA-27B by &minus;13.7 to &minus;27.5 pp (at 35.9&ndash;68.9 ms/chunk and 32&ndash;50/100 noise hallucinations).
         </aside>
       </div>
     </section>
@@ -352,7 +352,7 @@
         </div>
       </div>
       <figcaption class="fig-caption" id="studio-fig-caption">
-        <strong>Turn-based stacks vs. continuous-time execution.</strong> External cascades suffer 500 ms blind gaps, cold-prefill stalls, and linear <em>O</em>(<em>T</em>) KV growth. <span data-model-name>OmniRUA</span> runs 20&ndash;36 Hz Fast Exit, Lazy KV Backfill, 11 ms native audio gating, Barge-In Rollback, and flat <em>O</em>(1) Tiered-KV memory inside one GPU backbone.
+        <strong>Turn-based stacks vs. continuous-time execution.</strong> External cascades suffer 500 ms blind gaps, cold-prefill stalls, and linear <em>O</em>(<em>T</em>) KV growth. <span data-model-name>OmniRUA</span> runs 21&ndash;39 Hz Fast Exit, Lazy KV Backfill, 8&ndash;10 ms native audio gating, Barge-In Rollback, and flat <em>O</em>(1) Tiered-KV memory inside one GPU backbone.
       </figcaption>
     </figure>
 
@@ -539,7 +539,7 @@
       <h2>Why raw audio breaks Layer 0 &mdash; and how to fix it</h2>
       <div class="prose-block">
         <p>
-          <strong class="lead">A 50.9&times; scale gap hides at Layer 0.</strong> Frozen ViT tokens enter Layer 0 at 50.9&times; higher RMS than text embeddings (<code>0.698</code> vs <code>0.014</code>). Feeding continuous audio at text scale triggers a <strong>17.7&times;</strong> Layer-0 RMSNorm gradient explosion (<code>775.9</code> vs <code>43.8</code>). Anchoring speech to the frozen vocabulary via <code>CTCAudioBridge</code> cuts gradients 16.8&times; and beats <code>Whisper-large-v3-turbo</code> under 10 dB noise by up to <strong>+15.6 pp</strong> with bit-exact <code>0.000000</code> visual drift.
+          <strong class="lead">A 50.9&times; scale gap hides at Layer 0.</strong> Frozen ViT tokens enter Layer 0 at 50.9&times; higher RMS than text embeddings (<code>0.698</code> vs <code>0.014</code>). Feeding continuous audio at text scale triggers a <strong>17.7&times;</strong> Layer-0 RMSNorm gradient explosion (<code>775.9</code> vs <code>43.8</code>). Anchoring speech to the frozen vocabulary via <code>CTCAudioBridge</code> cuts gradients 16.8&times; and outperforms <code>Whisper-large-v3-turbo</code> and <code>Qwen3-ASR-1.7B</code> cascades under 10 dB English noise by <strong>+13.7 to +27.5 pp</strong> (and <code>Qwen3-Omni-30B-A3B</code> by +76.2 pp) with bit-exact <code>0.000000</code> visual drift.
         </p>
       </div>
     </section>
@@ -577,7 +577,7 @@
             <div style="border-top:1px dashed var(--card-stroke);padding-top:12px;">
               <div class="clean-bar-title">
                 <span>0.5 s Audio Gate Latency</span>
-                <span class="pill-tag good">3.5&times; faster</span>
+                <span class="pill-tag good">4.3&ndash;8.2&times; faster</span>
               </div>
               <div id="audio-lat-strip" style="display:flex;flex-direction:column;gap:9px;"></div>
             </div>
@@ -655,9 +655,9 @@
             <div class="md">6-DoF Piper &middot; 11 ms retarget</div>
           </div>
           <div class="ora-metric good">
-            <div class="mk">LIBERO-Live (unseen)</div>
-            <div class="mv">0 / 1,922</div>
-            <div class="md">False stops (+25 pp vs 2-GPU 9B)</div>
+            <div class="mk">LIBERO-Live Unseen-8 (3-seed)</div>
+            <div class="mv">41.7% / 100%</div>
+            <div class="md">27B W8/W4 1-GPU shift SR &middot; verbal rec.</div>
           </div>
           <div class="ora-metric">
             <div class="mk">RoboDojo-42 zero-shot</div>

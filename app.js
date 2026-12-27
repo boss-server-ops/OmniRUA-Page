@@ -234,7 +234,7 @@
       fig1: {
         src: "assets/figures/fig1_motivated_timeline.png",
         alt: "Figure 1: Turn-Based vs Continuous-Time Single Backbone",
-        caption: `<strong>Turn-based stacks vs. continuous-time execution.</strong> External cascades suffer 500 ms blind gaps, cold-prefill stalls, and linear <em>O</em>(<em>T</em>) KV growth. ${MODEL_NAME} runs 20&ndash;36 Hz Fast Exit, Lazy KV Backfill, 11 ms native audio gating, Barge-In Rollback, and flat <em>O</em>(1) Tiered-KV memory inside one GPU backbone.`
+        caption: `<strong>Turn-based stacks vs. continuous-time execution.</strong> External cascades suffer 500 ms blind gaps, cold-prefill stalls, and linear <em>O</em>(<em>T</em>) KV growth. ${MODEL_NAME} runs 21&ndash;39 Hz Fast Exit, Lazy KV Backfill, 8&ndash;10 ms native audio gating, Barge-In Rollback, and flat <em>O</em>(1) Tiered-KV memory inside one GPU backbone.`
       },
       fig2: {
         src: "assets/figures/fig2_architecture.png",
@@ -799,16 +799,18 @@
       gradWrap.appendChild(div);
     });
 
-    // Clean Audio Gate Latency Bars
+    // Clean Audio Gate Latency Bars (0.5 s chunk GPU p50)
     [
-      { name: `${MODEL_NAME}-9B Native`, ms: 10.70, color: "#3d936a" },
-      { name: `${MODEL_NAME}-27B Native`, ms: 10.85, color: "#37649e" },
-      { name: "Whisper-v3-turbo → 27B", ms: 38.21, color: "#cf5f33" }
+      { name: `${MODEL_NAME}-27B Native Wakeup`, ms: 8.43, color: "#37649e" },
+      { name: `${MODEL_NAME}-9B Native Wakeup`, ms: 8.46, color: "#3d936a" },
+      { name: "Whisper-v3-turbo ASR", ms: 35.93, color: "#cf5f33" },
+      { name: "Qwen3-Omni-30B-A3B (1-tok)", ms: 66.28, color: "#9b5a3c" },
+      { name: "Qwen3-ASR-1.7B ASR", ms: 68.94, color: "#8c3b2b" }
     ].forEach((it) => {
       const div = document.createElement("div");
       div.innerHTML = `
         <div class="bar-row-head"><span>${it.name}</span><strong style="color:${it.color}">${it.ms.toFixed(2)} ms</strong></div>
-        <div class="bar-track" style="height:11px"><div class="bar-fill" style="width:${((it.ms / 40) * 100).toFixed(1)}%;background:${it.color}"></div></div>
+        <div class="bar-track" style="height:10px"><div class="bar-fill" style="width:${((it.ms / 72) * 100).toFixed(1)}%;background:${it.color}"></div></div>
       `;
       latWrap.appendChild(div);
     });
@@ -816,27 +818,39 @@
     function renderTable(tab) {
       if (tab === "main") {
         tblWrap.innerHTML = `<table class="ed-table"><thead><tr>
-          <th>System</th><th class="num">Gate</th><th class="num">VRAM</th><th class="num">EN Clean WER↓</th>
-          <th class="num">EN 10dB F1</th><th class="num">ZH Robot 10dB</th><th class="num">ZH XQ Clean</th><th class="num">ZH XQ 10dB</th><th class="num">Vis. Drift</th>
-        </tr></thead><tbody>` + DATA.audioMainTable.map((r) => `
-          <tr class="${r.highlight ? "is-highlight" : ""}">
-            <td>${formatName(r.system)}</td><td class="num">${r.gateMs ? r.gateMs.toFixed(2) + " ms" : "—"}</td>
-            <td class="num">${r.vramGb.toFixed(1)} GB</td><td class="num">${r.enCleanWer}</td>
-            <td class="num ${r.highlight ? "best-val" : ""}">${r.enRobot10dB}</td>
-            <td class="num ${r.highlight ? "best-val" : ""}">${r.zhRobot10dB}</td>
-            <td class="num ${r.highlight ? "best-val" : ""}">${r.zhXqClean}</td>
-            <td class="num ${r.highlight ? "best-val" : ""}">${r.zhXq10dB}</td>
-            <td class="num">${r.visDrift}</td>
-          </tr>`).join("") + `</tbody></table>`;
+          <th>System</th><th class="num">Gate / ASR↓</th><th class="num">VRAM↓</th><th class="num">EN Cln↓</th><th class="num">ZH Cln↓</th>
+          <th class="num">EN Rob Cln↑</th><th class="num">EN 10dB↑</th><th class="num">ZH Rob 10dB</th><th class="num">ZH XQ Cln</th><th class="num">ZH XQ 10dB</th><th class="num">Noise FPR</th><th class="num">Vis. Drift</th>
+        </tr></thead><tbody>` + DATA.audioMainTable.map((r) => {
+          const b = r.best || {};
+          return `<tr class="${r.highlight ? "is-highlight" : ""}">
+            <td>${formatName(r.system)}</td>
+            <td class="num ${b.gateMs ? "best-val" : ""}">${r.gateMs ? r.gateMs.toFixed(2) + " ms" : "—"}</td>
+            <td class="num ${b.vramGb ? "best-val" : ""}">${r.vramGb.toFixed(2)} GB</td>
+            <td class="num ${b.enCleanWer ? "best-val" : ""}">${r.enCleanWer}</td>
+            <td class="num ${b.zhCleanCer ? "best-val" : ""}">${r.zhCleanCer}</td>
+            <td class="num ${b.enRobotClean ? "best-val" : ""}">${r.enRobotClean}</td>
+            <td class="num ${b.enRobot10dB ? "best-val" : ""}">${r.enRobot10dB}</td>
+            <td class="num ${b.zhRobot10dB ? "best-val" : ""}">${r.zhRobot10dB}</td>
+            <td class="num ${b.zhXqClean ? "best-val" : ""}">${r.zhXqClean}</td>
+            <td class="num ${b.zhXq10dB ? "best-val" : ""}">${r.zhXq10dB}</td>
+            <td class="num">${r.noiseFpr}</td>
+            <td class="num ${b.visDrift ? "best-val" : ""}">${r.visDrift}</td>
+          </tr>`;
+        }).join("") + `</tbody></table>`;
       } else {
         tblWrap.innerHTML = `<table class="ed-table"><thead><tr>
-          <th>Audio Bridge Variant (27B + 648M Encoder)</th><th class="num">EN Clean↓</th><th class="num">ZH 5dB↓</th><th class="num">Robot F1↑</th><th class="num">Gain</th>
-        </tr></thead><tbody>` + DATA.audioBridgeAblation.map((r) => `
-          <tr class="${r.highlight ? "is-highlight" : ""}">
-            <td>${r.name}</td><td class="num">${r.enClean}</td><td class="num">${r.zh5dB}</td>
-            <td class="num ${r.highlight ? "best-val" : ""}">${r.robotF1 !== null ? r.robotF1.toFixed(2) + "%" : "—"}</td>
+          <th>Audio Bridge Variant (27B + 648M Encoder)</th><th class="num">EN Clean↓</th><th class="num">ZH Clean↓</th><th class="num">ZH 5dB↓</th><th class="num">Robot F1↑</th><th class="num">Gain</th>
+        </tr></thead><tbody>` + DATA.audioBridgeAblation.map((r) => {
+          const b = r.best || {};
+          return `<tr class="${r.highlight ? "is-highlight" : ""}">
+            <td>${r.name}</td>
+            <td class="num ${b.enClean ? "best-val" : ""}">${r.enClean}</td>
+            <td class="num ${b.zhClean ? "best-val" : ""}">${r.zhClean}</td>
+            <td class="num ${b.zh5dB ? "best-val" : ""}">${r.zh5dB}</td>
+            <td class="num ${b.robotF1 ? "best-val" : ""}">${r.robotF1 !== null ? r.robotF1.toFixed(2) + "%" : "—"}</td>
             <td class="num">${r.delta}</td>
-          </tr>`).join("") + `</tbody></table>`;
+          </tr>`;
+        }).join("") + `</tbody></table>`;
       }
     }
 
